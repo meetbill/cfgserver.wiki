@@ -155,3 +155,31 @@ type Config struct {
 	InitRunQuit bool          // default false
 }
 ```
+
+```
+func main() {
+	var conf uhaha.Config
+        // 服务名
+	conf.Name = "kvdb"
+        // 服务版本
+	conf.Version = "0.1.0"
+        // data
+	conf.InitialData = new(database)
+        // 生成快照
+	conf.Snapshot = snapshot
+        // 恢复数据
+	conf.Restore = restore
+        // 定时
+	conf.Tick = tick
+
+	conf.AddWriteCommand("set", cmdSET)
+	conf.AddWriteCommand("del", cmdDEL)
+	conf.AddReadCommand("get", cmdGET)
+	conf.AddReadCommand("keys", cmdKEYS)
+	conf.AddReadCommand("dbsize", cmdDBSIZE)
+	conf.AddIntermediateCommand("monitor", cmdMONITOR)
+	conf.AddIntermediateCommand("setrandquote", cmdSETRANDQUOTE)
+
+	uhaha.Main(conf)
+}
+```
