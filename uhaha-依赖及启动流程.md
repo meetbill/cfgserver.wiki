@@ -92,6 +92,7 @@ type Config struct {
 
 	// Tick fires at regular intervals as specified by TickDelay. This function
 	// can be used to make updates to the database.
+        // 按 TickDelay 规定的定期间隔触发 Tick。此函数可用于更新数据库。
 	Tick func(m Machine)
 
 	// DataDirReady is an optional callback function that fires containing the
