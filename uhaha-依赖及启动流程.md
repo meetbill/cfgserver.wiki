@@ -9,7 +9,7 @@ require (
 	github.com/hashicorp/go-hclog v1.4.0
 	github.com/hashicorp/raft v1.3.11
 	github.com/hashicorp/raft-boltdb/v2 v2.2.2
-	github.com/tidwall/btree v1.5.2                // [btree]
+	github.com/tidwall/btree v1.5.2                // [btree] 直接使用 levledb 即可，不需要使用 btree
 	github.com/tidwall/hashmap v1.8.0              // [hashmap]
 	github.com/tidwall/match v1.1.1                // re
 	github.com/tidwall/raft-leveldb v0.2.1
