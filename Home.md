@@ -1,3 +1,3 @@
 # cfgserver
 
-* https://github.com/meetbill/cfgserver/wiki/goleveldb
+* [leveldb 入门](https://github.com/meetbill/cfgserver/wiki/goleveldb)
