@@ -19,6 +19,7 @@ go get github.com/syndtr/goleveldb/leveldb
 ## 2.1 打开、创建数据库
 ```
 db, err := leveldb.OpenFile("./block.db", nil)
+defer db.Close()
 ```
 ## 2.2 写入一个Key数据
 ```
