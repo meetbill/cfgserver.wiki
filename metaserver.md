@@ -1,10 +1,22 @@
 ```
++cluster----------------------------+
+|+proxy----------------------------+|
+||proxy instance                   ||
+|+---------------------------------+|
+|                                   |
+|+shard1--------+   +shard2--------+|  
+||redis instance|   |redis instance||
+|+--------------+   +--------------+|
++-----------------------------------+
+```
+
+```
 +----------------+----------------+--------------------------------+
 | x1             | metaserver(old)| metaserver new(key)            |
 +----------------+----------------+--------------------------------+
 | Application    | cluster        | app_<app_id>                   |
 +----------------+----------------+--------------------------------+
-| Interface      | proxy          |                                |
+| Interface      | proxy          | Interface_<interface_id>       |
 +----------------+----------------+--------------------------------+
 | Proxy          | proxy instance | proxy_<proxy_id>               |
 +----------------+----------------+--------------------------------+
@@ -13,6 +25,40 @@
 | Node           | redis instance | node_<node_id>                 |
 +----------------+----------------+--------------------------------+
 ```
+# Application command
+> * [ ] 添加集群: MASET <app_id>
+> * [ ] 获取集群：MAGET <app_id>
+> * [ ] 删除集群: MADEL <app_id>
+> * [ ] 集群详情: MADETAIl <app_id>
+> * [ ] 初始化集群: MAINIT <app_id>
+> * [ ] 重新初始化集群: MAREINIT <app_id> <slotstr>
+> * [ ] 获取当前 metaserver 下所有集群: MAIDS
+# Interface command
+> * [ ] 添加 Interface: MISET <interface_id> <app_id>
+> * [ ] 获取 Interface: MIGET <interface_id>
+> * [ ] 删除 Interface: MIDEL <interface_id>
+> * [ ] 获取详细信息: MIDETAIL <interface_id>
+# Cluster command
+> * [ ] 添加分片: MCSET <cluster_id> <app_id>
+> * [ ] 获取分片: MCGET <cluster_id>
+> * [ ] 删除分片:（初始化集群后就删不了了）MCDEL <cluster_id>
+> * [ ] 分片详情: MCDETAIL <cluster_id>
+> * [ ] 修改分片主实例（内置）: MCMASTERCHANGE <cluster_id> <node_id>
+> * [ ] 查看分片状态信息: MCSWSTAT <cluster_id>
+# Proxy command 
+> * [ ] 添加 proxy: MPSET <proxy_id> <interface_id> <idc>
+> * [ ] 获取 proxy: MPGET <proxy_id>
+> * [ ] 删除 proxy: MPDEL <proxy_id>
+# Node command
+> * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <idc>
+> * [ ] 获取 node: MNGET <node_id>
+> * [ ] 删除 node: MNDEL <node_id>
+> * [ ] 修改 node 实例状态: MNUPDATE <node_id> <status> <ping_time>
+> * [ ] 设置 node 实例不参加主从切换: MNIGNORE <node_id>
+> * [ ] 设置 node 实例参加主从切换: MNRENEW <node_id>
+# TOPO command
+> * [ ] proxy 拉取全量拓扑信息: PFSYNC <proxy_id> <interface_id>
+
 # pfsync 返回信息
 ```
 127.0.0.1:10040> pfsync 1 1
