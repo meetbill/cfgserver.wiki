@@ -34,9 +34,9 @@
 > * [ ] 重新初始化集群：MAREINIT <app_id> <slotstr>
 > * [ ] 获取当前 metaserver 下所有集群：MAIDS
 # Interface command
-> * [ ] 添加 Interface: MISET <interface_id> <app_id>
-> * [ ] 获取 Interface: MIGET <interface_id>
-> * [ ] 删除 Interface: MIDEL <interface_id>
+> * [X] 添加 Interface: MISET <interface_id> <app_id>
+> * [X] 获取 Interface: MIGET <interface_id>
+> * [X] 删除 Interface: MIDEL <interface_id>
 > * [ ] 获取详细信息：MIDETAIL <interface_id>
 # Cluster command
 > * [ ] 添加分片：MCSET <cluster_id> <app_id>
