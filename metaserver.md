@@ -63,9 +63,9 @@
 > * [X] 删除 Interface: MIDEL <interface_id>
 > * [ ] 获取详细信息：MIDETAIL <interface_id>
 ## 2.3 Cluster
-> * [ ] 添加分片：MCSET <cluster_id> <app_id>
-> * [ ] 获取分片：MCGET <cluster_id>
-> * [ ] 删除分片：（初始化集群后就删不了了）MCDEL <cluster_id>
+> * [X] 添加分片：MCSET <cluster_id> <app_id>
+> * [X] 获取分片：MCGET <cluster_id>
+> * [X] 删除分片：（初始化集群后就删不了了）MCDEL <cluster_id>
 > * [ ] 分片详情：MCDETAIL <cluster_id>
 > * [ ] 修改分片主实例（内置）: MCMASTERCHANGE <cluster_id> <node_id>
 > * [ ] 查看分片状态信息：MCSWSTAT <cluster_id>
