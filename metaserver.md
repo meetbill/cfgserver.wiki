@@ -70,11 +70,11 @@
 > * [ ] 修改分片主实例（内置）: MCMASTERCHANGE <cluster_id> <node_id>
 > * [ ] 查看分片状态信息：MCSWSTAT <cluster_id>
 ## 2.4 Proxy
-> * [ ] 添加 proxy: MPSET <proxy_id> <interface_id> <idc>
+> * [ ] 添加 proxy: MPSET <proxy_id> <interface_id> <region>
 > * [ ] 获取 proxy: MPGET <proxy_id>
 > * [ ] 删除 proxy: MPDEL <proxy_id>
 ## 2.5 Node command
-> * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <idc>
+> * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <region>
 > * [ ] 获取 node: MNGET <node_id>
 > * [ ] 删除 node: MNDEL <node_id>
 > * [ ] 修改 node 实例状态：MNUPDATE <node_id> <status> <ping_time>
@@ -91,7 +91,7 @@
 >   * eg: 2
 > * clusters: cluster 列表字符串
 >   * eg: 1000,1001
-> * slots: slot 列表字符串, 长度 16384, 元素为 cluster_id
+> * slots: slot 列表字符串，长度 16384, 元素为 cluster_id
 >   * eg: 1000,1001,1000,1001,1000,1001...
 
 ## 3.2 interface
@@ -110,6 +110,15 @@
 > * flags: flag
 
 ## 3.4 proxy
+
+> * interface: interface_id
+> * region: 地域
+>   * eg: bj
+> * status
+>   * eg: 
+> * [ ] last_ping_time: proxy 上次探活时间
+> * [ ] last_sync_time: proxy 上次 pfsync 的时间
+
 ## 3.5 node
 
 ## 3.6 topo
