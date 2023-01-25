@@ -80,7 +80,7 @@
 ## 2.5 Node command
 > * [X] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <region>
 >   * eg 添加主库: mnset 1 1 127.0.0.1 6379 1 10 bj
->   * eg 添加从库: mnset 1 1 127.0.0.1 6380 2 10 bj
+>   * eg 添加从库: mnset 2 1 127.0.0.1 6380 2 10 bj
 > * [X] 获取 node: MNGET <node_id>
 > * [X] 删除 node: MNDEL <node_id>
 > * [ ] 修改 node 实例状态：MNUPDATE <node_id> <status> <ping_time>
@@ -188,3 +188,4 @@
  * proxy 中的健康检查机制实现屏蔽
  *****************************************************************************************/
 ```
+
