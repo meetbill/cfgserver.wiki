@@ -70,9 +70,9 @@
 > * [ ] 修改分片主实例（内置）: MCMASTERCHANGE <cluster_id> <node_id>
 > * [ ] 查看分片状态信息：MCSWSTAT <cluster_id>
 ## 2.4 Proxy
-> * [ ] 添加 proxy: MPSET <proxy_id> <interface_id> <region>
-> * [ ] 获取 proxy: MPGET <proxy_id>
-> * [ ] 删除 proxy: MPDEL <proxy_id>
+> * [X] 添加 proxy: MPSET <proxy_id> <interface_id> <region>
+> * [X] 获取 proxy: MPGET <proxy_id>
+> * [X] 删除 proxy: MPDEL <proxy_id>
 ## 2.5 Node command
 > * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <region>
 > * [ ] 获取 node: MNGET <node_id>
