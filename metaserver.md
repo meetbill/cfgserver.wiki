@@ -1,3 +1,26 @@
+
+<!-- vim-markdown-toc GFM -->
+
+* [1 Redis 集群](#1-redis-集群)
+* [2 metaserver command](#2-metaserver-command)
+    * [2.1 Application](#21-application)
+    * [2.2 Interface](#22-interface)
+    * [2.3 Cluster](#23-cluster)
+    * [2.4 Proxy](#24-proxy)
+    * [2.5 Node command](#25-node-command)
+    * [2.6 TOPO command](#26-topo-command)
+* [3 数据模型](#3-数据模型)
+    * [3.1 Application](#31-application)
+    * [3.2 interface](#32-interface)
+    * [3.3 cluster](#33-cluster)
+    * [3.4 proxy](#34-proxy)
+    * [3.5 node](#35-node)
+    * [3.6 topo](#36-topo)
+        * [3.6.1 pfsync 返回信息](#361-pfsync-返回信息)
+        * [3.6.2 pfsync 信息说明](#362-pfsync-信息说明)
+
+<!-- vim-markdown-toc -->
+# 1 Redis 集群
 ```
 +cluster----------------------------+
 |+proxy----------------------------+|
@@ -25,7 +48,8 @@
 | Node           | redis instance | node_<node_id>                 |
 +----------------+----------------+--------------------------------+
 ```
-# Application command
+# 2 metaserver command
+## 2.1 Application
 > * [X] 添加集群：MASET <app_id>
 > * [X] 获取集群：MAGET <app_id>
 > * [X] 删除集群：MADEL <app_id>
@@ -33,33 +57,64 @@
 > * [ ] 初始化集群：MAINIT <app_id>
 > * [ ] 重新初始化集群：MAREINIT <app_id> <slotstr>
 > * [ ] 获取当前 metaserver 下所有集群：MAIDS
-# Interface command
+## 2.2 Interface
 > * [X] 添加 Interface: MISET <interface_id> <app_id>
 > * [X] 获取 Interface: MIGET <interface_id>
 > * [X] 删除 Interface: MIDEL <interface_id>
 > * [ ] 获取详细信息：MIDETAIL <interface_id>
-# Cluster command
+## 2.3 Cluster
 > * [ ] 添加分片：MCSET <cluster_id> <app_id>
 > * [ ] 获取分片：MCGET <cluster_id>
 > * [ ] 删除分片：（初始化集群后就删不了了）MCDEL <cluster_id>
 > * [ ] 分片详情：MCDETAIL <cluster_id>
 > * [ ] 修改分片主实例（内置）: MCMASTERCHANGE <cluster_id> <node_id>
 > * [ ] 查看分片状态信息：MCSWSTAT <cluster_id>
-# Proxy command
+## 2.4 Proxy
 > * [ ] 添加 proxy: MPSET <proxy_id> <interface_id> <idc>
 > * [ ] 获取 proxy: MPGET <proxy_id>
 > * [ ] 删除 proxy: MPDEL <proxy_id>
-# Node command
+## 2.5 Node command
 > * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <idc>
 > * [ ] 获取 node: MNGET <node_id>
 > * [ ] 删除 node: MNDEL <node_id>
 > * [ ] 修改 node 实例状态：MNUPDATE <node_id> <status> <ping_time>
 > * [ ] 设置 node 实例不参加主从切换：MNIGNORE <node_id>
 > * [ ] 设置 node 实例参加主从切换：MNRENEW <node_id>
-# TOPO command
+## 2.6 TOPO command
 > * [ ] proxy 拉取全量拓扑信息：PFSYNC <proxy_id> <interface_id>
 
-# pfsync 返回信息
+# 3 数据模型
+## 3.1 Application
+
+> * interface: 绑定的 interface id
+> * cluster_num: cluster num
+>   * eg: 2
+> * clusters: cluster 列表字符串
+>   * eg: 1000,1001
+> * slots: slot 列表字符串, 长度 16384, 元素为 cluster_id
+>   * eg: 1000,1001,1000,1001,1000,1001...
+
+## 3.2 interface
+
+> * application: app_id
+> * proxy_num: proxy num
+> * proxys: proxy 列表字符串
+
+## 3.3 cluster
+
+> * application: 关联的应用 id
+> * seq_id: 序列号
+> * master: master 的 node_id
+> * slave_num: 从库的数量
+> * slaves: 从库的 node_id, 使用逗号分割
+> * flags: flag
+
+## 3.4 proxy
+## 3.5 node
+
+## 3.6 topo
+
+### 3.6.1 pfsync 返回信息
 ```
 127.0.0.1:10040> pfsync 1 1
  1) "size"
@@ -82,7 +137,7 @@
 18) ""
 19) ""
 ```
-# pfsync 信息说明
+### 3.6.2 pfsync 信息说明
 ```
 /******************************************************************************************
  * 解析 pfsync 结果的 shard 部分，消息格式为：
