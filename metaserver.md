@@ -51,6 +51,7 @@
 # 2 metaserver command
 ## 2.1 Application
 > * [X] 添加集群：MASET <app_id>
+>   * eg: maset 1
 > * [X] 获取集群：MAGET <app_id>
 > * [X] 删除集群：MADEL <app_id>
 > * [ ] 集群详情：MADETAIl <app_id>
@@ -59,11 +60,13 @@
 > * [ ] 获取当前 metaserver 下所有集群：MAIDS
 ## 2.2 Interface
 > * [X] 添加 Interface: MISET <interface_id> <app_id>
+>   * eg: miset 1 1
 > * [X] 获取 Interface: MIGET <interface_id>
 > * [X] 删除 Interface: MIDEL <interface_id>
 > * [ ] 获取详细信息：MIDETAIL <interface_id>
 ## 2.3 Cluster
 > * [X] 添加分片：MCSET <cluster_id> <app_id>
+>   * eg: mcset 1 1
 > * [X] 获取分片：MCGET <cluster_id>
 > * [X] 删除分片：（初始化集群后就删不了了）MCDEL <cluster_id>
 > * [ ] 分片详情：MCDETAIL <cluster_id>
@@ -71,12 +74,15 @@
 > * [ ] 查看分片状态信息：MCSWSTAT <cluster_id>
 ## 2.4 Proxy
 > * [X] 添加 proxy: MPSET <proxy_id> <interface_id> <region>
+>   * eg: mpset 1 1 bj
 > * [X] 获取 proxy: MPGET <proxy_id>
 > * [X] 删除 proxy: MPDEL <proxy_id>
 ## 2.5 Node command
-> * [ ] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <region>
-> * [ ] 获取 node: MNGET <node_id>
-> * [ ] 删除 node: MNDEL <node_id>
+> * [X] 添加 node: MNSET <node_id> <cluster_id> <ip> <port> <type> <priority> <region>
+>   * eg 添加主库: mnset 1 1 127.0.0.1 6379 1 10 bj
+>   * eg 添加从库: mnset 1 1 127.0.0.1 6380 2 10 bj
+> * [X] 获取 node: MNGET <node_id>
+> * [X] 删除 node: MNDEL <node_id>
 > * [ ] 修改 node 实例状态：MNUPDATE <node_id> <status> <ping_time>
 > * [ ] 设置 node 实例不参加主从切换：MNIGNORE <node_id>
 > * [ ] 设置 node 实例参加主从切换：MNRENEW <node_id>
@@ -115,11 +121,20 @@
 > * region: 地域
 >   * eg: bj
 > * status
->   * eg: 
+>   * eg:
 > * [ ] last_ping_time: proxy 上次探活时间
 > * [ ] last_sync_time: proxy 上次 pfsync 的时间
 
 ## 3.5 node
+
+> * cluster
+> * ip
+> * port
+> * role: 实例类型，1 代表主，2 代表从
+> * priority
+> * region
+> * status: 实例状态，0 代表未初始化，1 代表在线，2 代表离线
+> * [ ] last_ping_time: 上一次探活 redis 的时间
 
 ## 3.6 topo
 
