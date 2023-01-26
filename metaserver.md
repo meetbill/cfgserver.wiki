@@ -18,6 +18,7 @@
     * [3.6 topo](#36-topo)
         * [3.6.1 pfsync 返回信息](#361-pfsync-返回信息)
         * [3.6.2 pfsync 信息说明](#362-pfsync-信息说明)
+* [4 创建集群列子](#4-创建集群列子)
 
 <!-- vim-markdown-toc -->
 # 1 Redis 集群
@@ -189,3 +190,36 @@
  *****************************************************************************************/
 ```
 
+# 4 创建集群列子
+```
+ip="127.0.0.1"
+port=11001
+
+# app=10000
+redis-cli -h ${ip} -p ${port} maset 10000
+
+# interface=10000
+redis-cli -h ${ip} -p ${port} miset 10000 10000
+
+# clusters=10000,10001
+redis-cli -h ${ip} -p ${port} mcset 10000 10000
+redis-cli -h ${ip} -p ${port} mcset 10001 10000
+
+# proxys=10000
+redis-cli -h ${ip} -p ${port} mpset 10000 10000 bj
+
+# cluster10000 master
+redis-cli -h ${ip} -p ${port} mnset 10000 10000 127.0.0.1 6380 1 10 bj
+# cluster10000 slave
+redis-cli -h ${ip} -p ${port} mnset 10001 10000 127.0.0.1 6381 2 10 bj
+redis-cli -h ${ip} -p ${port} mnset 10002 10000 127.0.0.1 6382 2 10 bj
+
+# cluster10001 master
+redis-cli -h ${ip} -p ${port} mnset 10003 10001 127.0.0.1 6383 1 10 bj
+# cluster10001 slave
+redis-cli -h ${ip} -p ${port} mnset 10004 10001 127.0.0.1 6384 2 10 bj
+redis-cli -h ${ip} -p ${port} mnset 10005 10001 127.0.0.1 6385 2 10 bj
+
+# init
+redis-cli -h ${ip} -p ${port} mainit 10000
+```
