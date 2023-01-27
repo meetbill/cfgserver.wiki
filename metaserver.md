@@ -18,6 +18,8 @@
     * [3.6 topo](#36-topo)
         * [3.6.1 pfsync 返回信息](#361-pfsync-返回信息)
         * [3.6.2 pfsync 信息说明](#362-pfsync-信息说明)
+        * [3.6.3 topo 更新机制](#363-topo-更新机制)
+            * [备注](#备注)
 * [4 创建集群列子](#4-创建集群列子)
 
 <!-- vim-markdown-toc -->
@@ -190,6 +192,69 @@
  *****************************************************************************************/
 ```
 
+### 3.6.3 topo 更新机制
+
+metaserver 遇到如下情况时，将会通过 pub/sub 方式通知到 proxy，proxy 会断开当前链接，重新拉取一次拓扑
+
+> 增加 node
+```
+// old
+1) "message"
+2) "proxy.78951"
+3) "redis_inst 906193 add 4740 1 127473 xx.xx.xx.xx 2040 2"
+
+
+// new
+1) "message"
+2) "interface.<interface_id>"
+3) "node <node_id> add <app_id> 1 <cluster_id> <ip> <port> <role>"
+
+proxy 仅匹配关键字 add
+```
+> 删除 node
+```
+// old
+1) "message"
+2) "proxy.78951"
+3) "redis_inst 683861 del 4740 1 127473 xx.xx.xx.xx 2191 2"
+
+// new
+1) "message"
+2) "interface.<interface_id>"
+3) "node <node_id> del <app_id> 1 <cluster_id> <ip> <port> <role>"
+
+proxy 仅匹配关键字 add
+```
+> 切主
+```
+// old
+1) "message"
+2) "proxy.78951"
+3) "redis_inst 771346 master 4740 1 127473 xx.xx.xx.xx 2000 1"
+
+// new
+1) "message"
+2) "interface.<interface_id>"
+3) "node <node_id> master <app_id> 1 <cluster_id> <ip> <port> <role>"
+```
+
+#### 备注
+```
+(1) proxy 发送 pfsync 命令后，仅使用 ping 命令与 metaserver 进行交互, 当发起其他命令时返回此错误
+    (error) ERR only (P)SUBSCRIBE / (P)UNSUBSCRIBE / PING / QUIT allowed in this context
+
+(2) metaserver topo 变更时，将消息进行 pub 之后，proxy 通过 ping 命令获取 msg
+    > ping
+    PONG
+    > ping
+    PONG
+    > ping
+    1) "message"
+    2) "proxy.78951"
+    3) "redis_inst 771346 master 4740 1 127473 xx.xx.xx.xx 2000 1"
+    > ping
+    PONG
+```
 # 4 创建集群列子
 ```
 ip="127.0.0.1"
