@@ -53,8 +53,8 @@
 ```
 # 2 metaserver command
 ## 2.1 Application
-> * [X] 添加集群：MASET <app_id>
->   * eg: maset 1
+> * [X] 添加集群：MASET <app_id> <app_name>
+>   * eg: maset 1 1
 > * [X] 获取集群：MAGET <app_id>
 > * [X] 删除集群：MADEL <app_id>
 > * [ ] 集群详情：MADETAIl <app_id>
@@ -95,6 +95,7 @@
 # 3 数据模型
 ## 3.1 Application
 
+> * name: 用作 twemproxy 的 pool name
 > * interface: 绑定的 interface id
 > * cluster_num: cluster num
 >   * eg: 2
@@ -144,32 +145,39 @@
 ### 3.6.1 pfsync 返回信息
 ```
 127.0.0.1:10040> pfsync 1 1
- 1) "size"
+ 1) "size"              // pool_num, twemproxy pool 的个数
  2) "1"
- 3) "name"
- 4) "1"                 // <app_id>
- 5) "shard_num"
+ 3) "name"              // pool_name, twemproxy pool name, 这里为 app_id
+ 4) "1"
+ 5) "shard_num"         // 分片数
  6) "2"
- 7) "shards"
+ 7) "shards"            // 分片详情
  8) "1:10:<ip>:<port>,<ip>:<port>|2:20:<ip>:<port>,<ip>:<port>"
  9) "slots"
-10) "1,2,1,2,1,..."     // 共 16384 个，元素为 shard_id
-11) "redis_password"
-12) "xxxxxxxxxxxxxx"
-13) "6825888fae3aeb31be735ecd1a64216f"
-14) "proxy_password"
-15) ""
-16) ""
-17) "meta_password"
-18) ""
-19) ""
+10) "1,2,1,2,1,..."     // 共 16384 个，元素为 shard_seq_id
+```
+
+```
+/* the sentinel info response is a defined style msg like the sample shown below
+ *  *10\r\n
+ *  $4\r\nsize\r\n
+ *  $1\r\n1\r\n
+ *  $4\r\nname\r\n
+ *  $4\r\n3501\r\n
+ *  $9\r\nshard_num\r\n
+ *  $1\r\n3\r\n
+ *  $6\r\nshards\r\n
+ *  $75\r\n1:4:10.50.40.31:8302,10.50.40.31:8303|2:5:10.50.40.31:8301,10.50.40.31:8304
+ *  $5\r\nslots\r\n
+ *  $32767\r\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1......\r\n
+ */
 ```
 ### 3.6.2 pfsync 信息说明
 ```
 /******************************************************************************************
  * 解析 pfsync 结果的 shard 部分，消息格式为：
- * shard_id:global_id:master_ip:master_port,slave_ip:slave_port,slave_ip:slave_port|shard_id:global_id:maser_ip:master_port,slave_ip:slave_port,slave_ip:slave_port
- * shard_id 为从 1 开始的自增 id
+ * shard_seq_id:global_id:master_ip:master_port,slave_ip:slave_port,slave_ip:slave_port|shard_seq_id:global_id:maser_ip:master_port,slave_ip:slave_port,slave_ip:slave_port
+ * shard_seq_id 为从 1 开始的自增 id
  * global_id 为外部传进来的唯一 shard id
  *
  * proxy 内存中使用数组来维护所有的 pool, shard, server, 每个 pool 的组织结果如下：
@@ -260,17 +268,17 @@ proxy 仅匹配关键字 add
 ip="127.0.0.1"
 port=11001
 
-# app=10000
-redis-cli -h ${ip} -p ${port} maset 10000
+# app="10000", name="10000"
+redis-cli -h ${ip} -p ${port} maset 10000 10000
 
-# interface=10000
+# interface="10000"
 redis-cli -h ${ip} -p ${port} miset 10000 10000
 
-# clusters=10000,10001
+# clusters="10000,10001"
 redis-cli -h ${ip} -p ${port} mcset 10000 10000
 redis-cli -h ${ip} -p ${port} mcset 10001 10000
 
-# proxys=10000
+# proxys="10000"
 redis-cli -h ${ip} -p ${port} mpset 10000 10000 bj
 
 # cluster10000 master
